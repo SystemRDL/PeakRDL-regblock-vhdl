@@ -55,3 +55,14 @@ class FlatAXI4Lite(AXI4Lite):
     sv_cpuif_cls = SvAXI4Lite_Cpuif_flattened
     vhdl_cpuif_cls = VhdlAXI4Lite_Cpuif_flattened
     rtl_files = []
+
+
+class VhdlAXI4Lite_Cpuif_SingleOutstanding(VhdlAXI4Lite_Cpuif):
+    @property
+    def max_outstanding(self) -> int:
+        return 1
+
+
+class AXI4LiteSingleOutstanding(AXI4Lite):
+    """Single outstanding transaction, i.e. without response buffer"""
+    vhdl_cpuif_cls = VhdlAXI4Lite_Cpuif_SingleOutstanding

@@ -144,11 +144,11 @@ process({{get_always_ff_event(cpuif.reset)}}) begin
         else
             if {{cpuif.signal("rvalid")}} and {{cpuif.signal("rready")}} then
                 {{cpuif.signal("rvalid")}} <= '0';
-            end
+            end if;
 
             if {{cpuif.signal("bvalid")}} and {{cpuif.signal("bready")}} then
                 {{cpuif.signal("bvalid")}} <= '0';
-            end
+            end if;
 
             if cpuif_rd_ack then
                 {{cpuif.signal("rvalid")}} <= '1';
@@ -158,7 +158,7 @@ process({{get_always_ff_event(cpuif.reset)}}) begin
                 else
                     {{cpuif.signal("rresp")}} <= "00"; -- OKAY
                 end if;
-            end
+            end if;
 
             if cpuif_wr_ack then
                 {{cpuif.signal("bvalid")}} <= '1';
@@ -180,7 +180,7 @@ process(all) begin
     if {{cpuif.signal("bvalid")}} and {{cpuif.signal("bready")}} then
         axil_resp_acked <= '1';
     end if;
-end
+end process;
 
 {%- else %}
 {%- if not is_pow2(cpuif.resp_buffer_size) %}
